@@ -139,6 +139,3 @@ Portable controller thresholds are defined by `sc_default_limits()` in `src/char
 - Add watchdog, brown-out handling, ADC filtering, sensor plausibility diagnostics, nonvolatile fault logs and hardware-in-the-loop tests for a product design.
 - Validate EMC, electrical safety, thermal performance, coil alignment, efficiency and applicable charging standards independently.
 
-## License
-
-MIT. See [LICENSE](LICENSE).
