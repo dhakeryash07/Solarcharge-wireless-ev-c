@@ -1,0 +1,8 @@
+build/
+cmake-build-*/
+*.elf
+*.hex
+*.o
+*.map
+*.log
+.DS_Store
