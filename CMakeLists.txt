@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.16)
+project(solarcharge C)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+
+add_library(solarcharge_core src/charge_controller.c src/telemetry.c)
+target_include_directories(solarcharge_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_options(solarcharge_core PRIVATE -Wall -Wextra -Wpedantic -Werror)
+
+add_executable(solarcharge_sim src/main.c)
+target_link_libraries(solarcharge_sim PRIVATE solarcharge_core)
+target_compile_options(solarcharge_sim PRIVATE -Wall -Wextra -Wpedantic -Werror)
+
+include(CTest)
+if(BUILD_TESTING)
+  add_executable(solarcharge_tests tests/test_charge_controller.c)
+  target_link_libraries(solarcharge_tests PRIVATE solarcharge_core)
+  target_compile_options(solarcharge_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+  add_test(NAME charge_controller_tests COMMAND solarcharge_tests)
+endif()
